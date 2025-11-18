@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Girly Nostalgia Box</title>
+<style>
+  body {
+    background: linear-gradient(to bottom right, #ffe6f0, #fff5e6);
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    padding: 30px;
+    overflow-x: hidden;
+  }
+  h1 {
+    color: #ff69b4;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px #ffc0cb;
+  }
+  .memory-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+  .memory-item {
+    background-color: #ffe6f0;
+    border: 2px solid #ffb6c1;
+    border-radius: 15px;
+    width: 150px;
+    height: 150px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1em;
+    transition: transform 0.2s, background 0.2s;
+    position: relative;
+  }
+  .memory-item:hover {
+    transform: scale(1.1);
+    background-color: #ffb6c1;
+    color: #fff;
+    box-shadow: 0 0 15px #ff69b4;
+  }
+  #memory-output {
+    margin-top: 30px;
+    font-size: 1.2em;
+    color: #d1477e;
+    min-height: 50px;
+  }
+  img, video {
+    max-width: 300px;
+    border: 2px solid #ffb6c1;
+    border-radius: 10px;
+    margin-top: 20px;
+    box-shadow: 0 0 10px #ffb6c1;
+  }
+  .sticker {
+    width: 50px;
+    height: 50px;
+    position: absolute;
+    cursor: grab;
+    transition: transform 0.2s;
+  }
+  .sticker:hover {
+    transform: scale(1.2);
+  }
+</style>
+</head>
+<body>
+
+<h1>🎀 My Girly Nostalgia Box 🎀</h1>
+
+<div class="memory-box">
+  <div class="memory-item" data-text="Dairylea Dunkers were the ultimate snack!" data-image="https://live-cheekymonkeybabygirl2010.pantheonsite.io/wp-content/uploads/2025/11/Dairylea-Nachos-Cheese-Dunkers-2010.jpg" data-video="https://live-cheekymonkeybabygirl2010.pantheonsite.io/wp-content/uploads/2025/11/Waterloo-road-Lindsay-James2.mp4">Dairylea Dunkers</div>
+  <div class="memory-item" data-text="Bernard Matthews Mini Kievs for snack time!" data-image="https://live-cheekymonkeybabygirl2010.pantheonsite.io/wp-content/uploads/2025/11/Bernard-Matthews-Mini-Kievs-2010-IMG-012.jpg" data-video="https://live-cheekymonkeybabygirl2010.pantheonsite.io/wp-content/uploads/2025/11/Waterloo-Road-Lindsay-James-1.mp4">Mini Kievs</div>
+  <div class="memory-item" data-text="Scrapbooking fun with pretty papers and stickers!" data-image="https://live-cheekymonkeybabygirl2010.pantheonsite.io/wp-content/uploads/2025/11/Princessrachael-Seymour-2010-1.png" data-video="https://live-cheekymonkeybabygirl2010.pantheonsite.io/wp-content/uploads/2025/11/Lindsay-Hometown-Glory.mp4">Scrapbooking</div>
+  <div class="memory-item" data-text="Romford shopping trips full of nostalgia!" data-image="https://live-cheekymonkeybabygirl2010.pantheonsite.io/wp-content/uploads/2025/11/BFF-A-Promise-Not-A-Label.gif" data-video="https://live-cheekymonkeybabygirl2010.pantheonsite.io/wp-content/uploads/2025/11/Waterloo-road-Lindsay-James2.mp4">Romford Trips</div>
+</div>
+
+<div id="memory-output">Click a memory card to reveal it!</div>
+<img id="memory-image" src="" alt="" style="display:none;">
+<video id="memory-video" controls style="display:none;"></video>
+
+<!-- Draggable stickers -->
+<img src="https://live-cheekymonkeybabygirl2010.pantheonsite.io/wp-content/uploads/2025/11/Christmas-Eve.gif" class="sticker" style="top:400px; left:50px;">
+<img src="https://live-cheekymonkeybabygirl2010.pantheonsite.io/wp-content/uploads/2025/11/Christmas-Holiday.gif" class="sticker" style="top:400px; left:120px;">
+<img src="https://live-cheekymonkeybabygirl2010.pantheonsite.io/wp-content/uploads/2025/11/Father-Christmas-gif.gif" class="sticker" style="top:400px; left:190px;">
+
+<!-- Sound effect -->
+<audio id="memory-sound" src="https://live-cheekymonkeybabygirl2010.pantheonsite.io/wp-content/uploads/2025/11/Never-Leave-You-feat.-Amelle.mp3"></audio>
+
+<script>
+// Memory cards
+const items = document.querySelectorAll('.memory-item');
+const output = document.getElementById('memory-output');
+const image = document.getElementById('memory-image');
+const video = document.getElementById('memory-video');
+const sound = document.getElementById('memory-sound');
+
+items.forEach(item => {
+  item.addEventListener('click', () => {
+    const text = item.getAttribute('data-text');
+    const imgSrc = item.getAttribute('data-image');
+    const videoSrc = item.getAttribute('data-video');
+
+    output.textContent = text;
+
+    if(imgSrc){
+      image.src = imgSrc;
+      image.style.display = 'block';
+    } else {
+      image.style.display = 'none';
+    }
+
+    if(videoSrc){
+      video.src = videoSrc;
+      video.style.display = 'block';
+      video.play();
+    } else {
+      video.style.display = 'none';
+    }
+
+    sound.play();
+  });
+});
+
+// Draggable stickers
+const stickers = document.querySelectorAll('.sticker');
+stickers.forEach(sticker => {
+  let offsetX, offsetY, isDragging = false;
+
+  sticker.addEventListener('mousedown', e => {
+    isDragging = true;
+    offsetX = e.offsetX;
+    offsetY = e.offsetY;
+  });
+
+  document.addEventListener('mousemove', e => {
+    if(isDragging){
+      sticker.style.left = e.pageX - offsetX + 'px';
+      sticker.style.top = e.pageY - offsetY + 'px';
+    }
+  });
+
+  document.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
+});
+</script>
+
+</body>
+</html>
